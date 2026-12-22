@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lab Tests | SmartPath</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/tests.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div>
+                <h2>SmartPath</h2>
+                <small>PATHOLOGY SYSTEM</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="menu">
+            <a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="patients.html"><i class="fa-solid fa-users"></i> Patients</a>
+            <a href="doctors.html"><i class="fa-solid fa-user-doctor"></i> Doctors</a>
+            <a href="tests.html" class="active"><i class="fa-solid fa-flask"></i> Lab Tests</a>
+            <a href="booking.html"><i class="fa-solid fa-calendar-check"></i> Appointments</a>
+            <a href="results.html"><i class="fa-solid fa-file-medical"></i> Test Results</a>
+            <a href="reports.html"><i class="fa-solid fa-chart-pie"></i> Reports</a>
+            <a href="billing.html"><i class="fa-solid fa-wallet"></i> Billing</a>
+        </nav>
+
+        <p class="menu-label intelligence">INTELLIGENCE</p>
+
+        <nav class="menu">
+            <a href="prediction.html">
+                <i class="fa-solid fa-brain"></i>
+                AI Predictions
+                <span class="ai-tag">AI</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="main-area">
+
+        <header class="topbar">
+
+            <div>
+                <h3>Laboratory Test Management</h3>
+                <p>Manage laboratory tests, categories and pricing.</p>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="search-top">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search anything...">
+                </div>
+
+                <i class="fa-regular fa-bell notification"></i>
+
+                <div class="admin-profile">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+
+                <div>
+                    <h1>Lab Tests</h1>
+                    <p>Manage all laboratory tests and service information.</p>
+                </div>
+
+                <button class="primary-btn" id="openModal">
+                    <i class="fa-solid fa-plus"></i>
+                    Add New Test
+                </button>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Tests</span>
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-flask"></i>
+                        </div>
+                    </div>
+                    <h2 id="totalTests">0</h2>
+                    <small>Registered laboratory tests</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Active Tests</span>
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+                    <h2 id="activeTests">0</h2>
+                    <small>Currently available tests</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Categories</span>
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                    </div>
+                    <h2 id="totalCategories">0</h2>
+                    <small>Test categories</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Average Price</span>
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                        </div>
+                    </div>
+                    <h2 id="averagePrice">৳0</h2>
+                    <small>Average test price</small>
+                </div>
+
+            </div>
+
+            <!-- TEST DIRECTORY -->
+            <div class="table-card">
+
+                <div class="table-heading">
+
+                    <div>
+                        <h3>Laboratory Test Directory</h3>
+                        <p>Complete list of available laboratory tests.</p>
+                    </div>
+
+                    <div class="table-controls">
+
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input
+                                type="text"
+                                id="testSearch"
+                                placeholder="Search tests..."
+                            >
+                        </div>
+
+                        <select id="categoryFilter">
+                            <option value="All">All Categories</option>
+                            <option value="Hematology">Hematology</option>
+                            <option value="Biochemistry">Biochemistry</option>
+                            <option value="Microbiology">Microbiology</option>
+                            <option value="Immunology">Immunology</option>
+                            <option value="Urine Analysis">Urine Analysis</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <select id="testStatusFilter">
+                            <option value="All">All Status</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Test ID</th>
+                                <th>Test Name</th>
+                                <th>Category</th>
+                                <th>Sample Type</th>
+                                <th>Price (৳)</th>
+                                <th>TAT</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="testTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <span id="recordCount">Showing 0 tests</span>
+                    <span>SmartPath Laboratory Management</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT TEST MODAL -->
+<div class="modal-overlay" id="testModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="modalTitle">Add New Test</h2>
+                <p>Enter laboratory test information.</p>
+            </div>
+
+            <button class="close-btn" id="closeModal">&times;</button>
+
+        </div>
+
+        <form id="testForm">
+
+            <input type="hidden" id="editIndex">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Test Name *</label>
+                    <input
+                        type="text"
+                        id="testName"
+                        placeholder="Enter test name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="testCategory" required>
+                        <option value="">Select category</option>
+                        <option>Hematology</option>
+                        <option>Biochemistry</option>
+                        <option>Microbiology</option>
+                        <option>Immunology</option>
+                        <option>Urine Analysis</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Sample Type *</label>
+                    <select id="sampleType" required>
+                        <option value="">Select sample</option>
+                        <option>Blood</option>
+                        <option>Urine</option>
+                        <option>Stool</option>
+                        <option>Serum</option>
+                        <option>Plasma</option>
+                        <option>Swab</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Test Price (৳) *</label>
+                    <input
+                        type="number"
+                        id="testPrice"
+                        min="0"
+                        placeholder="Enter price"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Turnaround Time (TAT) *</label>
+                    <input
+                        type="text"
+                        id="testTat"
+                        placeholder="e.g. 24 Hours"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Test Status *</label>
+                    <select id="testStatus" required>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Test Description</label>
+                    <textarea
+                        id="testDescription"
+                        placeholder="Enter test description..."
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button" class="cancel-btn" id="cancelModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Test
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/tests.js"></script>
+
+</body>
+</html>
