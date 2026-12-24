@@ -1,3 +1,4 @@
+
 from django.contrib import admin
 from django.urls import path, include
 from django.http import JsonResponse
@@ -13,16 +14,26 @@ def home(request):
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-
     path("", home, name="home"),
 
+    # Accounts
     path("api/accounts/", include("apps.accounts.urls")),
 
+    # Doctors
     path("api/", include("apps.doctors.urls")),
-        path("api/", include("apps.patients.urls")),
-        path("api/", include("apps.bookings.urls")),
-        path("api/", include("apps.billing.urls")),
-        path("api/", include("apps.reports.urls")),
-        path("api/", include("apps.results.urls")),
 
+    # Patients
+    path("api/", include("apps.patients.urls")),
+
+    # Bookings
+    path("api/", include("apps.bookings.urls")),
+
+    # Billing
+    path("api/", include("apps.billing.urls")),
+
+    # Reports
+    path("api/", include("apps.reports.urls")),
+
+    # Results
+    path("api/", include("apps.results.urls")),
 ]
