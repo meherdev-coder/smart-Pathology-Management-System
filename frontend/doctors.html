@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doctors | SmartPath</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/doctors.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div>
+                <h2>SmartPath</h2>
+                <small>PATHOLOGY SYSTEM</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="menu">
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+
+            <a href="patients.html">
+                <i class="fa-solid fa-users"></i> Patients
+            </a>
+
+            <a href="doctors.html" class="active">
+                <i class="fa-solid fa-user-doctor"></i> Doctors
+            </a>
+
+            <a href="tests.html">
+                <i class="fa-solid fa-flask"></i> Lab Tests
+            </a>
+
+            <a href="booking.html">
+                <i class="fa-solid fa-calendar-check"></i> Appointments
+            </a>
+
+            <a href="results.html">
+                <i class="fa-solid fa-file-medical"></i> Test Results
+            </a>
+
+            <a href="reports.html">
+                <i class="fa-solid fa-chart-pie"></i> Reports
+            </a>
+
+            <a href="billing.html">
+                <i class="fa-solid fa-wallet"></i> Billing
+            </a>
+            <a href="prediction.html">
+                <i class="fa-solid fa-robot"></i>
+                AI Predictions
+                <span class="new-badge">AI</span>
+        </nav>
+
+        <p class="menu-label intelligence">INTELLIGENCE</p>
+
+        <nav class="menu">
+            <a href="prediction.html">
+                <i class="fa-solid fa-brain"></i>
+                AI Predictions
+                <span class="ai-tag">AI</span>
+            </a>
+            <a href="security.html">
+                <i class="fa-solid fa-shield-halved"></i>
+                Security
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#">
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+
+            <a href="login.html">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h3>Doctor Management</h3>
+                <p>Manage your pathology center's medical professionals.</p>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="search-top">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search anything...">
+                </div>
+
+                <i class="fa-regular fa-bell notification"></i>
+
+                <div class="admin-profile">
+                    <div class="avatar">AD</div>
+
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="content">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Doctors</h1>
+                    <p>Manage and monitor all registered doctors.</p>
+                </div>
+
+                <button class="primary-btn" id="openModal">
+                    <i class="fa-solid fa-plus"></i>
+                    Add New Doctor
+                </button>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Doctors</span>
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="totalDoctors">0</h2>
+                    <small>Registered doctors</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Available Doctors</span>
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="availableDoctors">0</h2>
+                    <small>Currently available</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Specialists</span>
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="specialists">0</h2>
+                    <small>Medical specialists</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Departments</span>
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="totalDepartments">0</h2>
+                    <small>Medical departments</small>
+                </div>
+
+            </div>
+
+            <!-- DOCTOR DIRECTORY -->
+            <div class="table-card">
+
+                <div class="table-heading">
+
+                    <div>
+                        <h3>Doctor Directory</h3>
+                        <p>Complete list of registered medical professionals.</p>
+                    </div>
+
+                    <div class="table-controls">
+
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input
+                                type="text"
+                                id="doctorSearch"
+                                placeholder="Search doctors..."
+                            >
+                        </div>
+
+                        <select id="departmentFilter">
+                            <option value="All">All Departments</option>
+                            <option value="Pathology">Pathology</option>
+                            <option value="Hematology">Hematology</option>
+                            <option value="Biochemistry">Biochemistry</option>
+                            <option value="Microbiology">Microbiology</option>
+                            <option value="Radiology">Radiology</option>
+                            <option value="Cardiology">Cardiology</option>
+                        </select>
+
+                        <select id="statusFilter">
+                            <option value="All">All Status</option>
+                            <option value="Available">Available</option>
+                            <option value="Unavailable">Unavailable</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Doctor ID</th>
+                                <th>Doctor Name</th>
+                                <th>Specialization</th>
+                                <th>Department</th>
+                                <th>Phone Number</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="doctorTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <span id="recordCount">Showing 0 doctors</span>
+                    <span>SmartPath Doctor Management</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT DOCTOR MODAL -->
+<div class="modal-overlay" id="doctorModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="modalTitle">Add New Doctor</h2>
+                <p>Enter the doctor's professional information.</p>
+            </div>
+
+            <button class="close-btn" id="closeModal">&times;</button>
+
+        </div>
+
+        <form id="doctorForm">
+
+            <input type="hidden" id="editIndex">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Doctor Name *</label>
+                    <input
+                        type="text"
+                        id="doctorName"
+                        placeholder="Enter doctor's name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Specialization *</label>
+                    <input
+                        type="text"
+                        id="doctorSpecialization"
+                        placeholder="e.g. Pathologist"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Department *</label>
+                    <select id="doctorDepartment" required>
+                        <option value="">Select department</option>
+                        <option>Pathology</option>
+                        <option>Hematology</option>
+                        <option>Biochemistry</option>
+                        <option>Microbiology</option>
+                        <option>Radiology</option>
+                        <option>Cardiology</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input
+                        type="tel"
+                        id="doctorPhone"
+                        placeholder="01XXXXXXXXX"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        id="doctorEmail"
+                        placeholder="doctor@example.com"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Experience (Years)</label>
+                    <input
+                        type="number"
+                        id="doctorExperience"
+                        min="0"
+                        max="70"
+                        placeholder="e.g. 5"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Availability Status *</label>
+                    <select id="doctorStatus" required>
+                        <option value="Available">Available</option>
+                        <option value="Unavailable">Unavailable</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Consultation Fee (৳)</label>
+                    <input
+                        type="number"
+                        id="doctorFee"
+                        min="0"
+                        placeholder="Enter fee"
+                    >
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button" class="cancel-btn" id="cancelModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Doctor
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/doctors.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patients | SmartPath</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/patients.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+            <div>
+                <h2>SmartPath</h2>
+                <small>PATHOLOGY SYSTEM</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="menu">
+            <a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="patients.html" class="active"><i class="fa-solid fa-users"></i> Patients</a>
+            <a href="doctors.html"><i class="fa-solid fa-user-doctor"></i> Doctors</a>
+            <a href="tests.html"><i class="fa-solid fa-flask"></i> Lab Tests</a>
+            <a href="booking.html"><i class="fa-solid fa-calendar-check"></i> Appointments</a>
+            <a href="results.html"><i class="fa-solid fa-file-medical"></i> Test Results</a>
+            <a href="reports.html"><i class="fa-solid fa-chart-pie"></i> Reports</a>
+            <a href="billing.html"><i class="fa-solid fa-wallet"></i> Billing</a>
+            <a href="prediction.html">
+                <i class="fa-solid fa-robot"></i>
+                AI Predictions
+                <span class="ai-tag">AI</span>
+                </a>
+        </nav>
+
+        <p class="menu-label intelligence">INTELLIGENCE</p>
+
+        <nav class="menu">
+            <a href="prediction.html"><i class="fa-solid fa-brain"></i> AI Predictions <span class="ai-tag">AI</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="main-area">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <h3>Patient Management</h3>
+                <p>Manage and monitor patient information.</p>
+            </div>
+
+            <div class="top-actions">
+                <div class="search-top">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search anything...">
+                </div>
+
+                <i class="fa-regular fa-bell notification"></i>
+
+                <div class="admin-profile">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTENT -->
+        <section class="content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Patients</h1>
+                    <p>Manage all registered patients in your pathology center.</p>
+                </div>
+
+                <button class="primary-btn" id="openModal">
+                    <i class="fa-solid fa-plus"></i> Add New Patient
+                </button>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Patients</span>
+                        <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+                    </div>
+                    <h2 id="totalPatients">0</h2>
+                    <small>Registered patients</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Male Patients</span>
+                        <div class="stat-icon purple"><i class="fa-solid fa-person"></i></div>
+                    </div>
+                    <h2 id="malePatients">0</h2>
+                    <small>Male registrations</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Female Patients</span>
+                        <div class="stat-icon green"><i class="fa-solid fa-person-dress"></i></div>
+                    </div>
+                    <h2 id="femalePatients">0</h2>
+                    <small>Female registrations</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>New This Month</span>
+                        <div class="stat-icon orange"><i class="fa-solid fa-user-plus"></i></div>
+                    </div>
+                    <h2 id="newPatients">0</h2>
+                    <small>Sample demonstration data</small>
+                </div>
+
+            </div>
+
+            <!-- PATIENT TABLE -->
+            <div class="table-card">
+
+                <div class="table-heading">
+                    <div>
+                        <h3>Patient Records</h3>
+                        <p>Complete list of registered patients</p>
+                    </div>
+
+                    <div class="table-controls">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="patientSearch" placeholder="Search patients...">
+                        </div>
+
+                        <select id="genderFilter">
+                            <option value="All">All Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Patient ID</th>
+                                <th>Patient Name</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Phone Number</th>
+                                <th>Blood Group</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="patientTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="recordCount">Showing 0 patients</span>
+                    <span>SmartPath Patient Management</span>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<!-- ADD PATIENT MODAL -->
+<div class="modal-overlay" id="patientModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add New Patient</h2>
+                <p>Enter patient information below.</p>
+            </div>
+
+            <button class="close-btn" id="closeModal">&times;</button>
+        </div>
+
+        <form id="patientForm">
+
+            <input type="hidden" id="editIndex">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Patient Name *</label>
+                    <input type="text" id="patientName" placeholder="Enter full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Age *</label>
+                    <input type="number" id="patientAge" min="1" max="120" placeholder="Enter age" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender *</label>
+                    <select id="patientGender" required>
+                        <option value="">Select gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="patientPhone" placeholder="01XXXXXXXXX" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Blood Group</label>
+                    <select id="patientBlood">
+                        <option value="">Select blood group</option>
+                        <option>A+</option><option>A-</option>
+                        <option>B+</option><option>B-</option>
+                        <option>AB+</option><option>AB-</option>
+                        <option>O+</option><option>O-</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="patientEmail" placeholder="example@email.com">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Address</label>
+                    <textarea id="patientAddress" placeholder="Enter patient address"></textarea>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" id="cancelModal">Cancel</button>
+                <button type="submit" class="primary-btn">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Patient
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="js/patients.js"></script>
+
+</body>
+</html>

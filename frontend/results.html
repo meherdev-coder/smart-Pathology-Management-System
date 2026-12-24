@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results | SmartPath</title>
+    <link rel="stylesheet" href="css/clinical-modules.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">Smart<span>Path</span></div>
+        <div class="nav-title">Main Menu</div>
+        <nav>
+            <a class="nav-link" href="dashboard.html">Dashboard</a>
+            <a class="nav-link" href="patients.html">Patients</a>
+            <a class="nav-link" href="doctors.html">Doctors</a>
+            <a class="nav-link" href="tests.html">Tests</a>
+            <a class="nav-link" href="booking.html">Bookings</a>
+            <a class="nav-link active" href="results.html">Results</a>
+            <a class="nav-link" href="reports.html">Reports</a>
+            <a class="nav-link" href="billing.html">Billing</a>
+            <a class="nav-link" href="prediction.html">Prediction</a>
+            <a class="nav-link" href="index.html">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h2>Results Management</h2>
+                <small>Patient laboratory test results</small>
+            </div>
+            <div class="profile">Admin Panel</div>
+        </header>
+
+        <section class="content">
+            <div class="page-heading">
+                <div>
+                    <h1>Test Results</h1>
+                    <p>Manage and review laboratory test results.</p>
+                </div>
+                <button class="btn no-print" onclick="openResultModal()">+ Add Result</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <small>Total Results</small>
+                    <h2 id="totalResults">0</h2>
+                    <span class="stat-note">All records</span>
+                </div>
+                <div class="stat-card">
+                    <small>Normal</small>
+                    <h2 id="normalResults">0</h2>
+                    <span class="stat-note">Marked normal</span>
+                </div>
+                <div class="stat-card">
+                    <small>Abnormal</small>
+                    <h2 id="abnormalResults">0</h2>
+                    <span class="stat-note">Needs review</span>
+                </div>
+                <div class="stat-card">
+                    <small>Pending</small>
+                    <h2 id="pendingResults">0</h2>
+                    <span class="stat-note">Awaiting results</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Laboratory Results</h3>
+                    <div class="no-print">
+                        <button class="btn btn-light" onclick="exportResults()">Export CSV</button>
+                        <button class="btn btn-light" onclick="window.print()">Print</button>
+                    </div>
+                </div>
+
+                <div class="toolbar no-print">
+                    <input class="search" id="resultSearch" placeholder="Search patient, test or result ID...">
+                    <select id="resultFilter">
+                        <option value="">All Status</option>
+                        <option value="Normal">Normal</option>
+                        <option value="Abnormal">Abnormal</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Result ID</th>
+                                <th>Patient</th>
+                                <th>Test Name</th>
+                                <th>Value</th>
+                                <th>Unit</th>
+                                <th>Reference Range</th>
+                                <th>Status</th>
+                                <th class="no-print">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div class="modal" id="resultModal">
+    <div class="modal-box">
+        <h3 id="resultModalTitle">Add Test Result</h3>
+
+        <form id="resultForm">
+            <input type="hidden" id="resultEditId">
+
+            <div class="form-group">
+                <label>Patient Name</label>
+                <input id="resultPatient" required>
+            </div>
+
+            <div class="form-group">
+                <label>Test Name</label>
+                <input id="resultTest" required>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Result Value</label>
+                    <input id="resultValue" required>
+                </div>
+                <div class="form-group">
+                    <label>Unit</label>
+                    <input id="resultUnit" placeholder="e.g. mg/dL">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Reference Range</label>
+                <input id="resultRange" placeholder="e.g. Lab-specific range">
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select id="resultStatus">
+                    <option>Pending</option>
+                    <option>Normal</option>
+                    <option>Abnormal</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Remarks</label>
+                <textarea id="resultRemarks" rows="3"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-light" onclick="closeResultModal()">Cancel</button>
+                <button type="submit" class="btn">Save Result</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/results.js"></script>
+</body>
+</html>

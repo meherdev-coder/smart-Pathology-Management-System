@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security & Protection | SmartPath</title>
+    <link rel="stylesheet" href="security.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <span>SmartPath</span>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="doctors.html"><i class="fa-solid fa-user-doctor"></i> Doctors</a>
+            <a href="patients.html"><i class="fa-solid fa-hospital-user"></i> Patients</a>
+            <a href="booking.html"><i class="fa-solid fa-calendar-check"></i> Bookings</a>
+            <a href="tests.html"><i class="fa-solid fa-flask"></i> Tests</a>
+            <a href="billing.html"><i class="fa-solid fa-file-invoice-dollar"></i> Billing</a>
+            <a href="reports.html"><i class="fa-solid fa-file-lines"></i> Reports</a>
+            <a href="results.html"><i class="fa-solid fa-chart-column"></i> Results</a>
+            <a href="prediction.html"><i class="fa-solid fa-brain"></i> Prediction</a>
+        </nav>
+
+        <p class="menu-title">SYSTEM</p>
+
+        <nav>
+            <a href="security.html" class="active">
+                <i class="fa-solid fa-shield-halved"></i> Security
+            </a>
+            <a href="login.html">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fa-solid fa-circle-check"></i>
+            System Management
+            <small>SmartPath Admin Panel</small>
+        </div>
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Security & Protection</h2>
+                <p>Manage users, roles and system security.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+        </header>
+
+
+        <section class="welcome">
+            <div>
+                <h2>Security Center</h2>
+                <p>Monitor access permissions and protect your system.</p>
+            </div>
+            <div class="security-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+        </section>
+
+
+        <!-- Statistics -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                    <p>Total Users</p>
+                    <h2 id="totalUsers">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+                <div>
+                    <p>Active Users</p>
+                    <h2 id="activeUsers">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-user-lock"></i>
+                </div>
+                <div>
+                    <p>Restricted Users</p>
+                    <h2 id="restrictedUsers">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-shield"></i>
+                </div>
+                <div>
+                    <p>Security Status</p>
+                    <h2 class="secure-text">Protected</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- User Management -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>User Management</h3>
+                    <p>Manage system users and their access roles.</p>
+                </div>
+
+                <button class="primary-btn" id="addUserBtn">
+                    <i class="fa-solid fa-plus"></i> Add User
+                </button>
+            </div>
+
+            <div class="toolbar">
+                <input type="text" id="searchUser"
+                    placeholder="Search user by name or email...">
+
+                <select id="roleFilter">
+                    <option value="all">All Roles</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Doctor">Doctor</option>
+                    <option value="Staff">Staff</option>
+                    <option value="Receptionist">Receptionist</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Restricted">Restricted</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="userTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- Access Control -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Role-Based Access Control</h3>
+                    <p>Overview of system permissions by role.</p>
+                </div>
+            </div>
+
+            <div class="permission-grid">
+
+                <div class="permission-card">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <h4>Administrator</h4>
+                    <p>Full system management access.</p>
+                    <span class="permission-badge">Full Access</span>
+                </div>
+
+                <div class="permission-card">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <h4>Doctor</h4>
+                    <p>Access to assigned patient and result records.</p>
+                    <span class="permission-badge">Limited Access</span>
+                </div>
+
+                <div class="permission-card">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <h4>Staff</h4>
+                    <p>Access to assigned operational modules.</p>
+                    <span class="permission-badge">Limited Access</span>
+                </div>
+
+                <div class="permission-card">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <h4>Receptionist</h4>
+                    <p>Patient registration and booking access.</p>
+                    <span class="permission-badge">Limited Access</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Login Activity -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Login Activity</h3>
+                    <p>Recent account activity records.</p>
+                </div>
+
+                <button class="secondary-btn" id="clearActivityBtn">
+                    <i class="fa-solid fa-trash"></i> Clear Activity
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Activity</th>
+                            <th>Date & Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activityTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <footer>
+            © 2026 SmartPath Pathology Management System.
+            All Rights Reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- Add User Modal -->
+
+<div class="modal" id="userModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h3>Add New User</h3>
+            <button class="close-btn" id="closeModal">&times;</button>
+        </div>
+
+        <form id="userForm">
+
+            <label>Full Name</label>
+            <input type="text" id="userName" required
+                placeholder="Enter full name">
+
+            <label>Email Address</label>
+            <input type="email" id="userEmail" required
+                placeholder="Enter email address">
+
+            <label>Role</label>
+            <select id="userRole" required>
+                <option value="">Select Role</option>
+                <option value="Admin">Admin</option>
+                <option value="Doctor">Doctor</option>
+                <option value="Staff">Staff</option>
+                <option value="Receptionist">Receptionist</option>
+            </select>
+
+            <label>Account Status</label>
+            <select id="userStatus">
+                <option value="Active">Active</option>
+                <option value="Restricted">Restricted</option>
+            </select>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-btn"
+                    id="cancelModal">Cancel</button>
+
+                <button type="submit" class="primary-btn">
+                    Save User
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="security.js"></script>
+
+</body>
+</html>
