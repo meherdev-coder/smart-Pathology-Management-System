@@ -143,3 +143,14 @@ CORS_ALLOWED_ORIGINS = [
 
 # Default Primary Key
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# CORS Credentials
+CORS_ALLOW_CREDENTIALS = True
+
+# CSRF Trusted Origins
+CSRF_TRUSTED_ORIGINS = [
+    "http://127.0.0.1:5500",
+    "http://localhost:5500",
+    "http://127.0.0.1:5173",
+    "http://localhost:5173",
+]

@@ -1,15 +1,19 @@
+
 // ==========================================
 // SMARTPATH - CENTRAL API CONFIGURATION
+// SESSION AUTHENTICATION
 // ==========================================
 
 const API_BASE_URL = "http://127.0.0.1:8000/api";
 
 
-// Get CSRF Token from Browser Cookies
+// Get CSRF Token
 function getCSRFToken() {
+
     const cookies = document.cookie.split(";");
 
     for (let cookie of cookies) {
+
         const [name, ...value] = cookie.trim().split("=");
 
         if (name === "csrftoken") {
@@ -21,31 +25,59 @@ function getCSRFToken() {
 }
 
 
-// Main API Request Function
+// Ensure CSRF Cookie Exists
+async function ensureCSRFToken() {
+
+    if (getCSRFToken()) {
+        return getCSRFToken();
+    }
+
+    const response = await fetch(
+        `${API_BASE_URL}/accounts/csrf/`,
+        {
+            method: "GET",
+            credentials: "include"
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Unable to initialize CSRF protection.");
+    }
+
+    return getCSRFToken();
+}
+
+
+// Main API Request
 async function apiRequest(endpoint, options = {}) {
 
-    const token = localStorage.getItem("access_token");
+    const method = (options.method || "GET").toUpperCase();
 
     const headers = {
-        "Content-Type": "application/json",
         ...options.headers
     };
 
-    if (token) {
-        headers["Authorization"] = `Bearer ${token}`;
+    if (options.body && !headers["Content-Type"]) {
+        headers["Content-Type"] = "application/json";
     }
 
-    const csrfToken = getCSRFToken();
+    // CSRF for unsafe methods
+    if (!["GET", "HEAD", "OPTIONS", "TRACE"].includes(method)) {
 
-    if (csrfToken) {
-        headers["X-CSRFToken"] = csrfToken;
+        const csrfToken = await ensureCSRFToken();
+
+        if (csrfToken) {
+            headers["X-CSRFToken"] = csrfToken;
+        }
     }
 
     try {
+
         const response = await fetch(
             `${API_BASE_URL}${endpoint}`,
             {
                 ...options,
+                method,
                 headers,
                 credentials: "include"
             }
@@ -53,7 +85,7 @@ async function apiRequest(endpoint, options = {}) {
 
         const contentType = response.headers.get("content-type");
 
-        let data = null;
+        let data;
 
         if (contentType && contentType.includes("application/json")) {
             data = await response.json();
@@ -62,32 +94,49 @@ async function apiRequest(endpoint, options = {}) {
         }
 
         if (!response.ok) {
-            throw new Error(
-                data?.detail ||
-                data?.message ||
-                `API Error: ${response.status}`
-            );
+
+            let errorMessage = `API Error: ${response.status}`;
+
+            if (typeof data === "string" && data) {
+                errorMessage = data;
+            } else if (data?.error) {
+                errorMessage = data.error;
+            } else if (data?.detail) {
+                errorMessage = data.detail;
+            } else if (data && typeof data === "object") {
+                errorMessage = Object.entries(data)
+                    .map(([key, value]) =>
+                        `${key}: ${Array.isArray(value) ? value.join(", ") : value}`
+                    )
+                    .join(" | ");
+            }
+
+            throw new Error(errorMessage);
         }
 
         return data;
 
     } catch (error) {
-        console.error("API Request Failed:", error);
+
+        console.error("SmartPath API Error:", error);
+
         throw error;
     }
 }
 
 
-// GET Request
+// GET
 async function apiGet(endpoint) {
+
     return apiRequest(endpoint, {
         method: "GET"
     });
 }
 
 
-// POST Request
+// POST
 async function apiPost(endpoint, data) {
+
     return apiRequest(endpoint, {
         method: "POST",
         body: JSON.stringify(data)
@@ -95,8 +144,9 @@ async function apiPost(endpoint, data) {
 }
 
 
-// PUT Request
+// PUT
 async function apiPut(endpoint, data) {
+
     return apiRequest(endpoint, {
         method: "PUT",
         body: JSON.stringify(data)
@@ -104,8 +154,9 @@ async function apiPut(endpoint, data) {
 }
 
 
-// PATCH Request
+// PATCH
 async function apiPatch(endpoint, data) {
+
     return apiRequest(endpoint, {
         method: "PATCH",
         body: JSON.stringify(data)
@@ -113,26 +164,37 @@ async function apiPatch(endpoint, data) {
 }
 
 
-// DELETE Request
+// DELETE
 async function apiDelete(endpoint) {
+
     return apiRequest(endpoint, {
         method: "DELETE"
     });
 }
 
 
-// Save Authentication Token
-function saveAuthToken(token) {
-    localStorage.setItem("access_token", token);
+// Get Logged-in User
+async function getCurrentUser() {
+
+    return apiGet("/accounts/profile/");
 }
 
 
-// Remove Authentication Token
+// Logout
+async function logoutUser() {
+
+    const result = await apiPost("/accounts/logout/", {});
+
+    return result;
+}
+
+
+// Legacy Token Cleanup
 function clearAuthToken() {
     localStorage.removeItem("access_token");
 }
 
 
-// API Configuration Check
 console.log("SmartPath API Configuration Loaded");
 console.log("API Base URL:", API_BASE_URL);
+console.log("Authentication: Django Session");

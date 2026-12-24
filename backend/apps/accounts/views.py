@@ -1,6 +1,8 @@
 
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
+from django.http import JsonResponse
+from django.views.decorators.csrf import ensure_csrf_cookie
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -104,3 +106,9 @@ def profile_view(request):
         serializer.data,
         status=status.HTTP_200_OK
     )
+# CSRF Cookie API
+@ensure_csrf_cookie
+def csrf_view(request):
+    return JsonResponse({
+        "message": "CSRF cookie set successfully."
+    })
