@@ -33,6 +33,13 @@ INSTALLED_APPS = [
     "rest_framework",
     "corsheaders",
     "apps.accounts",
+    "apps.doctors",
+    "apps.patients",
+    "apps.bookings",
+    "apps.billing",
+    "apps.reports",
+    "apps.results",
+
 ]
 
 # Middleware
